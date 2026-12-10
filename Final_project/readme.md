@@ -54,6 +54,20 @@ python main.py --hx 0.0 --hy 0.0 --label Zero_Field --no-show
 python main.py --grid-size 256 --steps 5000 --dt 0.002 --temp 1073.15 --hx 2.0 --hy 0.0
 ```
 
+## Post-Processing & Structure Factor Analysis
+
+After running both the **Zero Field** and **Applied Field** simulations, use `post_process.py` to compute the 2D structure factor $S(\mathbf{k}) = |\hat{c}(\mathbf{k})|^2$, measure precipitate elongation (aspect ratio), and generate the 4-panel comparison figure.
+
+### Prerequisites
+Ensure both simulation snapshot files exist in the project directory before running post-processing:
+- `results_Zero_Field.npz` (generated via `--hx 0.0 --hy 0.0`)
+- `results_Applied_Field_Hx2.0_Hy0.0.npz` (generated via `--hx 2.0 --hy 0.0`)
+
+### Run Post-Processing
+```bash
+python post_process.py
+```
+
 ### Command-Line Arguments
 
 | Flag | Description | Default |
